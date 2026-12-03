@@ -49,9 +49,9 @@
       beautifully carved wooden windows.
     </p>
 
-    <a href="#ornaments" class="main-button">
-      EXPLORE THE ORNAMENTS
-    </a>
+   <a href="#history" class="main-button">
+  EXPLORE THE HISTORY
+</a>
 
   </div>
 
@@ -74,14 +74,182 @@
 
 </section>
 
+<!-- HISTORY OF RUSSIAN WINDOWS -->
+
+<section class="history" id="history">
+
+  <h2 class="history-heading">
+    THE HISTORY OF RUSSIAN WINDOWS
+  </h2>
+
+  <p class="history-instruction">
+    REMOVE THE BOARDS TO UNCOVER THE STORY
+  </p>
+
+  <div class="history-layout">
+
+    <div class="history-window-wrap">
+
+      <img src="images/history-window.png"
+           class="history-window"
+           alt="Traditional Russian carved window">
+
+      <button class="history-board board-1"
+              data-chapter="0">
+        <span>THE ORIGIN</span>
+      </button>
+
+      <button class="history-board board-2"
+              data-chapter="1">
+        <span>PROTECTION</span>
+      </button>
+
+      <button class="history-board board-3"
+              data-chapter="2">
+        <span>FROM FUNCTION TO ART</span>
+      </button>
+
+      <button class="history-board board-4"
+              data-chapter="3">
+        <span>PRESERVING HERITAGE</span>
+      </button>
+
+    </div>
+
+    <div class="history-content">
+
+      <p id="history-number">00 / 04</p>
+
+      <h3 id="history-title">
+        EVERY WINDOW HAS A STORY
+      </h3>
+
+      <p id="history-text" aria-live="polite">
+        Remove the wooden boards to discover
+        the history behind Russian carved
+        window surrounds.
+      </p>
+
+      <div class="history-chapters">
+
+        <button data-review="0" disabled>01</button>
+        <button data-review="1" disabled>02</button>
+        <button data-review="2" disabled>03</button>
+        <button data-review="3" disabled>04</button>
+
+      </div>
+
+      <button id="history-reset">
+        START AGAIN
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="scene-navigation">
+
+ <a href="#intro" class="nav-button nav-back">
+  ← BACK TO INTRO
+</a>
+
+   <a href="#anatomy"
+   class="nav-button nav-next"
+   id="history-next"
+   hidden>
+  EXPLORE THE ANATOMY →
+</a>
+
+  </div>
+
+</section>
+
+
+<!-- ANATOMY OF A WINDOW -->
+
+<section class="anatomy" id="anatomy">
+
+  <h2 class="anatomy-heading">
+    ANATOMY OF A WINDOW
+  </h2>
+
+  <p class="anatomy-instruction">
+    CLICK ON EACH DETAIL TO DISCOVER ITS PURPOSE
+  </p>
+
+  <div class="anatomy-stage">
+
+    <div class="anatomy-camera">
+
+      <div class="anatomy-zoom-layer">
+
+        <img src="images/history-window.png"
+             class="anatomy-window"
+             alt="Traditional Russian window">
+
+        <button class="anatomy-point point-1"
+                data-part="0"
+                aria-label="Upper crown">+</button>
+
+        <button class="anatomy-point point-2"
+                data-part="1"
+                aria-label="Central ornament">+</button>
+
+        <button class="anatomy-point point-3"
+                data-part="2"
+                aria-label="Side trim">+</button>
+
+        <button class="anatomy-point point-4"
+                data-part="3"
+                aria-label="Window frame">+</button>
+
+        <button class="anatomy-point point-5"
+                data-part="4"
+                aria-label="Lower apron">+</button>
+
+      </div>
+
+    </div>
+
+    <div class="anatomy-info" inert>
+
+      <p id="anatomy-number"></p>
+
+      <h3 id="anatomy-title"></h3>
+
+      <p id="anatomy-russian"></p>
+
+      <p id="anatomy-text" aria-live="polite"></p>
+
+      <button id="anatomy-reset">
+        ← BACK TO FULL WINDOW
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="anatomy-navigation">
+
+    <a href="#history" class="nav-button nav-back">
+      ← BACK TO HISTORY
+    </a>
+
+    <a href="#ornaments" class="nav-button nav-next">
+      EXPLORE THE ORNAMENTS →
+    </a>
+
+  </div>
+
+</section>
+
+
     <!-- SCENE 02: ORNAMENTS -->
     <!-- Здесь позже добавим твои изображения орнаментов -->
 
     <section class="ornaments" id="ornaments">
 
       <div class="section-container">
-
-        <p class="section-number">02 / ORNAMENTS</p>
 
         <h2 class="section-title">
           THE LANGUAGE OF ORNAMENTS
@@ -126,20 +294,15 @@
 
 </div>
 
-
-      </div>
-
-<!-- ORNAMENTS NAVIGATION -->
-<div class="scene-navigation">
-  <a href="#intro" class="nav-button nav-back">
-    ← BACK TO INTRO
+<div class="ornaments-navigation">
+  <a href="#anatomy" class="nav-button nav-back">
+    ← BACK TO ANATOMY
   </a>
 
   <a href="#regions" class="nav-button nav-next">
     EXPLORE THE REGIONS →
   </a>
 </div>
-
     </section>
 
 
@@ -1013,6 +1176,15 @@
         BACK TO EXPLORE
       </a>
     </div>
+
+  </div>
+
+</section>
+
+  </main>
+<script src="js/script.js"></script>
+</body>
+</html>
 
   </div>
 
