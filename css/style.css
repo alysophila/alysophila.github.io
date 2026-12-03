@@ -2505,3 +2505,2004 @@ body.js-enabled #final-screen.is-active {
   position: relative;
   top: 100px;
 }
+
+/* ===================================
+   HISTORY OF RUSSIAN WINDOWS
+=================================== */
+
+#history {
+  position: relative;
+  min-height: 100vh;
+  background: #f3ecdf;
+  padding: 40px 40px 100px;
+  overflow: hidden;
+}
+
+.history-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 4.5vw, 72px);
+  font-weight: 600;
+  color: #632d32;
+  text-align: center;
+  line-height: 1;
+}
+
+.history-instruction {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+}
+
+.history-layout {
+  max-width: 1100px;
+  margin: 30px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+/* Window */
+
+.history-window-wrap {
+  position: relative;
+  width: min(100%, 390px, 43vh);
+  margin: 0 auto;
+}
+
+.history-window {
+  width: 100%;
+  height: auto;
+}
+
+/* Wooden boards */
+
+.history-board {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 13%;
+  border: none;
+  background: transparent;
+  background-image: url("../images/history-board.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  cursor: pointer;
+  color: #fff4df;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(12px, 1.4vw, 21px);
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 5;
+
+  transform: rotate(var(--angle));
+  transition: transform 0.25s ease,
+              filter 0.25s ease;
+}
+
+.history-board span {
+  text-shadow: 0 1px 4px #432a1b;
+}
+
+.board-1 {
+  top: 34%;
+  --angle: -5deg;
+}
+
+.board-2 {
+  top: 45%;
+  --angle: 4deg;
+}
+
+.board-3 {
+  top: 56%;
+  --angle: -3deg;
+}
+
+.board-4 {
+  top: 67%;
+  --angle: 5deg;
+}
+
+.history-board:hover {
+  transform: rotate(var(--angle))
+             scale(1.05)
+             translateY(-5px);
+  filter: brightness(1.12);
+}
+
+/* Falling animation */
+
+.history-board.is-removed {
+  pointer-events: none;
+  animation: historyBoardFall 1s
+    cubic-bezier(0.4, 0, 0.8, 1)
+    forwards;
+}
+
+@keyframes historyBoardFall {
+
+  0% {
+    transform: rotate(var(--angle));
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(-20px)
+               rotate(-12deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(100px, 100vh)
+               rotate(40deg);
+    opacity: 0;
+  }
+
+}
+
+/* Historical text */
+
+.history-content {
+  max-width: 480px;
+  color: #512b2b;
+  font-family: "Cormorant Garamond", serif;
+}
+
+#history-number {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+#history-title {
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 25px;
+}
+
+#history-text {
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.35;
+}
+
+.history-chapters {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.history-chapters button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #75383e;
+  border-radius: 50%;
+  background: transparent;
+  color: #75383e;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 17px;
+}
+
+.history-chapters button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.history-chapters button.selected {
+  background: #72002e;
+  color: #fff8ef;
+}
+
+#history-reset {
+  margin-top: 25px;
+  border: none;
+  background: transparent;
+  color: #75383e;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#history-next[hidden] {
+  display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+
+  #history {
+    padding: 35px 20px 100px;
+  }
+
+  .history-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .history-window-wrap {
+    width: min(75%, 300px);
+  }
+
+  .history-content {
+    text-align: center;
+    margin: auto;
+  }
+
+  .history-chapters {
+    justify-content: center;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-board.is-removed {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ===================================
+   ANATOMY OF A WINDOW
+=================================== */
+
+#anatomy {
+  position: relative;
+  min-height: 100vh;
+  background: #f3ecdf;
+  padding: 40px 35px 100px;
+  overflow: hidden;
+}
+
+.anatomy-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 600;
+  color: #632d32;
+  text-align: center;
+  line-height: 1;
+}
+
+.anatomy-instruction {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.anatomy-layout {
+  max-width: 1200px;
+  margin: 35px auto 0;
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+/* Window */
+
+.anatomy-window-wrap {
+  position: relative;
+  width: min(100%, 390px, 43vh);
+  margin: auto;
+}
+
+.anatomy-window {
+  width: 100%;
+  height: auto;
+}
+
+/* Interactive points */
+
+.anatomy-point {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff8ef;
+  background: #72002e;
+  color: #fff8ef;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s,
+              background 0.25s,
+              box-shadow 0.25s;
+  z-index: 5;
+}
+
+.anatomy-point:hover,
+.anatomy-point.selected {
+  transform: translate(-50%, -50%)
+             scale(1.2);
+  background: #a34b59;
+  box-shadow: 0 0 0 6px
+              rgba(114, 0, 46, 0.15);
+}
+
+.point-1 {
+  left: 50%;
+  top: 7%;
+}
+
+.point-2 {
+  left: 50%;
+  top: 19%;
+}
+
+.point-3 {
+  left: 76%;
+  top: 48%;
+}
+
+.point-4 {
+  left: 50%;
+  top: 57%;
+}
+
+.point-5 {
+  left: 50%;
+  top: 88%;
+}
+
+/* Information panel */
+
+.anatomy-panel {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 30px;
+
+  padding: 35px 25px;
+  border: 1px solid #b99777;
+  outline: 1px solid #b99777;
+  outline-offset: -7px;
+
+  background: rgba(232, 202, 188, 0.15);
+  min-height: 320px;
+}
+
+/* Close-up of the selected detail */
+
+.anatomy-preview {
+  width: 100%;
+  aspect-ratio: 1;
+
+  background-image:
+    url("../images/history-window.png");
+
+  background-repeat: no-repeat;
+  background-size: 200% auto;
+  background-position: 50% 0%;
+}
+
+.anatomy-description {
+  font-family: "Cormorant Garamond", serif;
+  color: #512b2b;
+}
+
+#anatomy-number {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+#anatomy-title {
+  font-size: clamp(27px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+#anatomy-russian {
+  font-size: 24px;
+  font-style: italic;
+  margin: 12px 0 20px;
+}
+
+#anatomy-text {
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.3;
+}
+
+/* Detail selection buttons */
+
+.anatomy-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.anatomy-tabs button {
+  min-height: 70px;
+  padding: 10px 5px;
+  border: 1px solid #b99777;
+  border-radius: 5px;
+  background: transparent;
+  color: #632d32;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.25s,
+              color 0.25s;
+}
+
+.anatomy-tabs button:hover,
+.anatomy-tabs button.selected {
+  background: #72002e;
+  color: #fff8ef;
+  border-color: #72002e;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+
+  #anatomy {
+    padding: 35px 20px 100px;
+  }
+
+  .anatomy-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .anatomy-window-wrap {
+    width: min(75%, 300px);
+  }
+
+  .anatomy-panel {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .anatomy-preview {
+    max-width: 220px;
+    margin: auto;
+  }
+
+  .anatomy-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+/* Fix ornaments navigation */
+
+#ornaments {
+  position: relative;
+  min-height: 100vh;
+}
+
+#ornaments .nav-back {
+  position: absolute !important;
+  bottom: 30px !important;
+  left: 30px !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+#ornaments .nav-next {
+  position: absolute !important;
+  bottom: 30px !important;
+  right: 30px !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+/* Rounded intro button */
+
+#intro .main-button {
+  border-radius: 50px !important;
+}
+/* Ornaments navigation */
+
+#ornaments .nav-back,
+#ornaments .nav-next {
+  position: static !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+#ornaments .scene-navigation {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 80%;
+  max-width: 1100px;
+  margin: 50px auto 0 !important;
+}
+#ornaments .ornaments-navigation {
+  position: relative !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  margin: 50px auto 0 !important;
+}
+
+#ornaments .ornaments-navigation .nav-button {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* ANATOMY — FULL SCREEN CAMERA ZOOM */
+
+#anatomy {
+  position: relative;
+  min-height: 100vh;
+  padding: 40px 0 30px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#anatomy .anatomy-stage {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+#anatomy .anatomy-camera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: width 1.4s ease;
+}
+
+#anatomy .anatomy-zoom-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  height: 100%;
+  width: auto;
+  aspect-ratio: 2 / 3;
+
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+
+  transition: transform 1.4s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#anatomy .anatomy-window {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Interactive points */
+
+#anatomy .anatomy-point {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #800033;
+  border: 2px solid #fff8ef;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+#anatomy .point-1 {
+  left: 50%;
+  top: 7%;
+}
+
+#anatomy .point-2 {
+  left: 50%;
+  top: 19%;
+}
+
+#anatomy .point-3 {
+  left: 76%;
+  top: 48%;
+}
+
+#anatomy .point-4 {
+  left: 50%;
+  top: 57%;
+}
+
+#anatomy .point-5 {
+  left: 50%;
+  top: 88%;
+}
+
+/* Zoomed state */
+
+#anatomy.is-zoomed .anatomy-camera {
+  width: 65%;
+}
+
+#anatomy.is-zoomed .anatomy-point {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Description */
+
+#anatomy .anatomy-info {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  width: 27%;
+
+  color: #632d32;
+  font-family: "Cormorant Garamond", serif;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(40px, -50%);
+
+  transition: opacity 0.5s,
+              transform 0.6s,
+              visibility 0.5s;
+}
+
+#anatomy.is-zoomed .anatomy-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+  transition-delay: 0.65s;
+}
+
+#anatomy #anatomy-title {
+  font-size: clamp(30px, 3.5vw, 55px);
+  line-height: 1;
+}
+
+#anatomy #anatomy-text {
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.4;
+}
+
+#anatomy #anatomy-russian {
+  font-size: 25px;
+  font-style: italic;
+  margin: 15px 0 25px;
+}
+
+#anatomy #anatomy-reset {
+  margin-top: 30px;
+  padding: 12px 22px;
+  border: 1px solid #800033;
+  border-radius: 50px;
+  background: transparent;
+  color: #800033;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Bottom navigation */
+
+#anatomy .anatomy-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+#anatomy .anatomy-navigation .nav-button {
+  position: static !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+@media (max-width: 750px) {
+  #anatomy .anatomy-stage {
+    height: 85vh;
+  }
+
+  #anatomy.is-zoomed .anatomy-camera {
+    width: 100%;
+    height: 55%;
+  }
+
+  #anatomy .anatomy-info {
+    top: 57%;
+    right: 5%;
+    width: 90%;
+    transform: none;
+  }
+
+  #anatomy.is-zoomed .anatomy-info {
+    transform: none;
+  }
+
+  #anatomy .anatomy-navigation {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anatomy .anatomy-camera,
+  #anatomy .anatomy-zoom-layer,
+  #anatomy .anatomy-info {
+    transition: none !important;
+  }
+}
+/* INTRO — Larger typography */
+
+#intro p {
+  font-size: 24px !important;
+  line-height: 1.6 !important;
+}
+
+#intro p:first-of-type {
+  font-size: 16px !important;
+  letter-spacing: 3px;
+}
+
+#intro .main-button {
+  font-size: 17px !important;
+  padding: 20px 38px !important;
+  letter-spacing: 1.5px;
+  border-radius: 50px !important;
+}
+
+#intro .scroll-hint {
+  font-size: 15px !important;
+  letter-spacing: 2px;
+}
+/* INTRO — Elegant serif typography */
+
+#intro p {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+}
+
+#intro p:first-of-type {
+  font-size: 16px !important;
+  letter-spacing: 3px;
+}
+
+#intro .main-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 600;
+}
+
+#intro .scroll-hint {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 16px !important;
+}
+/* HISTORY — Typography and composition */
+
+#history {
+  padding-top: 100px !important;
+}
+
+/* Главный заголовок */
+
+#history .history-heading {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(40px, 5vw, 80px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Подзаголовок */
+
+#history .history-instruction {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 16px !important;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+/* Композиция */
+
+#history .history-layout {
+  margin-top: 40px !important;
+}
+
+/* Заголовки исторических глав */
+
+#history-title {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 46px !important;
+  font-weight: 600 !important;
+  line-height: 1.05;
+}
+
+/* Основной текст */
+
+#history-text {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+}
+
+/* Номер главы */
+
+#history-number {
+  font-size: 22px !important;
+}
+
+/* Круглые кнопки */
+
+#history .history-chapters button {
+  width: 42px;
+  height: 42px;
+  font-size: 18px !important;
+}
+
+/* Start again */
+
+#history-reset {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 16px !important;
+  letter-spacing: 2px;
+}
+
+/* Кнопки навигации */
+
+#history .nav-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 600;
+  border-radius: 50px !important;
+  padding: 14px 26px !important;
+}
+/* ANATOMY — Match history typography and layout */
+
+#anatomy {
+  padding-top: 100px !important;
+}
+
+/* Главный заголовок */
+
+#anatomy .anatomy-heading {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(40px, 5vw, 80px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Подзаголовок */
+
+#anatomy .anatomy-instruction {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 16px !important;
+  letter-spacing: 3px;
+  margin-top: 20px !important;
+}
+
+/* Размер и расположение окна */
+
+#anatomy .anatomy-stage {
+  height: 64.5vh;
+  max-height: 585px;
+  margin-top: 40px !important;
+}
+
+/* Заголовки деталей */
+
+#anatomy #anatomy-title {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 46px !important;
+  font-weight: 600 !important;
+  line-height: 1.05;
+}
+
+/* Основной текст */
+
+#anatomy #anatomy-text {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+}
+
+/* Русское название детали */
+
+#anatomy #anatomy-russian {
+  font-size: 26px !important;
+  font-style: italic;
+}
+
+/* Номер детали */
+
+#anatomy #anatomy-number {
+  font-size: 22px !important;
+}
+
+/* Расположение кнопок */
+
+#anatomy .anatomy-navigation {
+  margin-top: 40px !important;
+  gap: 25px !important;
+  justify-content: center !important;
+}
+
+/* Стиль кнопок */
+
+#anatomy .nav-button,
+#anatomy #anatomy-reset {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 600;
+  border-radius: 50px !important;
+  padding: 14px 26px !important;
+}
+/* ORNAMENTS — Unified typography and layout */
+
+#ornaments {
+  padding-top: 100px !important;
+  box-sizing: border-box;
+}
+
+/* Главный заголовок */
+
+#ornaments h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(40px, 5vw, 80px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1 !important;
+}
+
+/* Основной текст */
+
+#ornaments p {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+}
+
+/* Названия орнаментов */
+
+#ornaments h3,
+#ornaments figcaption {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 22px !important;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* Расположение кнопок */
+
+#ornaments .ornaments-navigation {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center;
+  gap: 25px !important;
+  margin-top: 40px !important;
+}
+
+/* Размер и шрифт кнопок */
+
+#ornaments .nav-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 600;
+  border-radius: 50px !important;
+  padding: 14px 26px !important;
+}
+/* ORNAMENTS — Navigation alignment */
+
+#ornaments .ornaments-navigation {
+  margin-top: 90px !important;
+}
+#ornaments h2 {
+  margin-top: 0 !important;
+}
+/* ORNAMENTS — Match anatomy layout */
+
+#ornaments {
+  padding-top: 100px !important;
+}
+
+/* Main heading */
+
+#ornaments h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(40px, 5vw, 80px) !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Navigation position */
+
+#ornaments .ornaments-navigation {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 25px !important;
+  margin-top: 150px !important;
+}
+
+/* Navigation buttons */
+
+#ornaments .ornaments-navigation .nav-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  padding: 14px 26px !important;
+  border-radius: 50px !important;
+  margin: 0 !important;
+  position: static !important;
+  transform: none !important;
+}
+/* REGIONS — Unified typography and layout */
+
+#regions {
+  padding-top: 100px !important;
+  box-sizing: border-box;
+}
+
+/* Главный заголовок */
+
+#regions h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(40px, 5vw, 80px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  margin-top: 0 !important;
+}
+
+/* Подзаголовок */
+
+#region-menu p {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 3px;
+  text-align: center !important;
+  margin-top: 20px !important;
+}
+
+/* Размер и стиль кнопок */
+
+#regions .nav-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  padding: 14px 26px !important;
+  border-radius: 50px !important;
+}
+
+/* Расположение кнопок */
+
+#region-menu .nav-back,
+#region-menu .nav-next {
+  position: relative !important;
+  top: 55px !important;
+}
+/* REGIONS — Subtitle alignment */
+
+#regions h2 + p,
+#regions h2 + h3,
+#regions h2 + div {
+  text-align: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 20px auto 0 !important;
+
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 3px !important;
+}
+
+/* REGIONS — Move buttons down */
+
+#regions a[href="#ornaments"],
+#regions a[href="#comparison"] {
+  position: relative !important;
+  top: 0 !important;
+  transform: translateY(30px) !important;
+}
+/* ===================================
+   CITY DETAILS — UNIFIED DESIGN
+=================================== */
+
+.city-detail-inner {
+  width: 90% !important;
+  max-width: 1450px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Headings */
+
+.city-detail-inner h1,
+.city-detail-inner h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 64px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  color: #652e32 !important;
+}
+
+.city-detail-inner h3 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 48px !important;
+  text-align: center !important;
+  font-weight: 500 !important;
+}
+
+/* Description */
+
+.city-detail-inner p {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+
+/* Main city images */
+
+.city-detail-inner img[src*="-house"] {
+  width: 100% !important;
+  max-width: 650px !important;
+  height: auto !important;
+  transform: scale(1.12);
+}
+
+/* Ornament photographs */
+
+.city-detail-inner img[src*="-detail-"] {
+  width: 100% !important;
+  max-width: 180px !important;
+  height: 115px !important;
+  object-fit: cover !important;
+}
+
+/* Back to map button */
+
+.city-detail-inner a[href="#regions"] {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px !important;
+  padding: 14px 30px !important;
+  border-radius: 50px !important;
+  margin-top: 30px !important;
+}
+/* ===================================
+   CITY SCENES — ALIGN WITH MAP
+=================================== */
+
+/* Heading position and size */
+
+.city-detail-inner h1,
+.city-detail-inner h2:first-child {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 76px !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  transform: translateY(-45px) !important;
+}
+
+/* Back to map button */
+
+.city-detail-inner a[href="#regions"] {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px !important;
+  padding: 14px 30px !important;
+  border-radius: 50px !important;
+  transform: translateY(34px) !important;
+}
+/* ===================================
+   ORNAMENT DETAIL — UNIFIED LAYOUT
+=================================== */
+
+section.ornament-detail {
+  position: relative !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+  padding-top: 100px !important;
+  padding-bottom: 150px !important;
+}
+
+/* Main heading */
+
+.ornament-detail .detail-header {
+  background: transparent !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 76px !important;
+  font-weight: 500 !important;
+  color: #652e32 !important;
+  text-align: center !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 auto 45px !important;
+  line-height: 1.1 !important;
+}
+
+/* Content */
+
+.ornament-detail .detail-container {
+  position: static !important;
+  margin: 0 auto !important;
+  align-items: center !important;
+}
+
+.ornament-detail .detail-content {
+  position: static !important;
+}
+
+/* Back button */
+
+.ornament-detail .detail-back {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 12% !important;
+  top: auto !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  padding: 14px 30px !important;
+  border-radius: 50px !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+/* Ornament detail — position correction */
+
+section.ornament-detail {
+  padding-top: 50px !important;
+}
+
+/* Заголовок */
+
+.ornament-detail .detail-header {
+  font-size: 80px !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  transform: translateY(-5px) !important;
+}
+
+/* Картинка и текст */
+
+.ornament-detail .detail-container {
+  transform: none !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.ornament-detail .detail-content h2 {
+  font-size: 36px !important;
+  font-weight: 500 !important;
+  color: #652e32 !important;
+}
+
+.ornament-detail .detail-description {
+  color: #652e32 !important;
+  line-height: 1.5 !important;
+}
+
+/* Кнопка внизу по центру */
+
+.ornament-detail .detail-back {
+  position: absolute !important;
+  left: 50% !important;
+  top: auto !important;
+  bottom: 12% !important;
+  transform: translate(-50%, 60px) !important;
+  font-size: 18px !important;
+  padding: 14px 30px !important;
+}
+/* Ornament detail — button position */
+
+.ornament-detail .detail-back {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 11.3vh !important;
+  top: auto !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  padding: 14px 30px !important;
+  border-radius: 50px !important;
+  margin: 0 !important;
+  z-index: 10 !important;
+}
+/* COMPARISON — UNIFIED DESIGN */
+
+#comparison {
+  position: relative !important;
+  box-sizing: border-box !important;
+  min-height: 100vh !important;
+  padding-top: 9vh !important;
+  padding-bottom: 17vh !important;
+  background: #f1ebdf !important;
+}
+
+/* Main heading */
+
+#comparison .comparison-container > h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(32px, 4.2vw, 80px) !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: #652e32 !important;
+  text-align: center !important;
+  margin: 0 0 24px !important;
+}
+
+/* Subtitle */
+
+#comparison .comparison-subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: #652e32 !important;
+  text-align: center !important;
+  margin: 0 auto 20px !important;
+  max-width: 100% !important;
+}
+
+/* Windows */
+
+#comparison .reel-viewport {
+  height: 42vh !important;
+}
+
+/* City names */
+
+#comparison .reel-name {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  color: #652e32 !important;
+  margin: 10px 0 5px !important;
+}
+
+/* Arrows */
+
+#comparison .reel-arrow {
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 25px !important;
+}
+
+/* Instruction */
+
+#comparison .reel-instruction {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 15px !important;
+  letter-spacing: 2px !important;
+  color: #652e32 !important;
+  margin: 12px 0 0 !important;
+}
+
+/* Button style */
+
+#comparison .nav-button,
+#comparison #selected-comparison {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  padding: 14px 30px !important;
+  border-radius: 50px !important;
+  line-height: 1 !important;
+}
+
+/* Central compare button */
+
+#comparison #selected-comparison {
+  position: absolute !important;
+  top: 55% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+}
+
+/* Bottom navigation */
+
+#comparison > .scene-navigation {
+  position: absolute !important;
+  bottom: 11.3vh !important;
+  left: 50% !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 26px !important;
+  width: max-content !important;
+  margin: 0 !important;
+}
+/* COMPARISON DETAILS — UNIFIED DESIGN */
+
+.comparison-detail {
+  position: relative !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+  padding: 9vh 0 17vh !important;
+  background: #f1ebdf !important;
+}
+
+/* Main heading */
+
+.comparison-detail .comparison-detail-header {
+  background: transparent !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(32px, 4.2vw, 80px) !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: #652e32 !important;
+  text-align: center !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 auto 35px !important;
+}
+
+/* Main composition */
+
+.comparison-detail .comparison-detail-content {
+  width: 90% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* City names */
+
+.comparison-detail .comparison-labels h3 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  color: #652e32 !important;
+}
+
+.comparison-detail .comparison-labels {
+  margin-bottom: 20px !important;
+}
+
+/* Ornament slider */
+
+.comparison-detail .ornament-slider {
+  height: 46vh !important;
+  margin: 0 auto !important;
+}
+
+/* Instruction */
+
+.comparison-detail .comparison-instruction {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 15px !important;
+  letter-spacing: 3px !important;
+  color: #652e32 !important;
+  text-align: center !important;
+  margin: 20px auto 0 !important;
+}
+
+/* Back button */
+
+.comparison-detail .comparison-back {
+  position: absolute !important;
+  bottom: 11.3vh !important;
+  top: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+
+  padding: 14px 30px !important;
+  border-radius: 50px !important;
+  line-height: 1 !important;
+
+  background: #800532 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+/* STORIES — CIRCULAR CAROUSEL */
+
+#stories {
+  position: relative !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+  padding: 9vh 0 0 !important;
+  background: #f1ebdf !important;
+  overflow: hidden !important;
+}
+
+#stories .stories-container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+#stories .stories-heading {
+  text-align: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#stories .stories-heading h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(32px, 4.2vw, 80px) !important;
+  font-weight: 500 !important;
+  color: #652e32 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+  margin: 0 auto 20px !important;
+}
+
+#stories .stories-heading p {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  color: #652e32 !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+  max-width: 900px !important;
+}
+
+/* Carousel area */
+
+#stories .stories-grid {
+  display: block !important;
+  position: relative !important;
+  width: 90% !important;
+  height: 57vh !important;
+  margin: 25px auto 0 !important;
+  perspective: 1200px;
+  cursor: grab;
+}
+
+#stories .story-card {
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  width: 32% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-align: center !important;
+
+  transition:
+    transform 0.85s cubic-bezier(.22,.61,.36,1),
+    opacity 0.85s ease;
+
+  will-change: transform;
+  cursor: pointer;
+}
+
+#stories .story-card img {
+  width: 100% !important;
+  height: 32vh !important;
+  object-fit: contain !important;
+  margin: 12px auto !important;
+}
+
+#stories .story-card h3 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 30px !important;
+  font-weight: 500 !important;
+  color: #652e32 !important;
+  margin: 0 !important;
+}
+
+#stories .story-text {
+  max-width: 440px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  color: #652e32 !important;
+  transition: opacity 0.4s ease;
+}
+
+#stories .story-text h4 {
+  font-size: 22px !important;
+  margin: 0 0 8px !important;
+}
+
+#stories .story-text p {
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+}
+
+/* Only the central window shows its story */
+
+#stories .story-card:not(.story-active) .story-text {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#stories .story-card.story-active .story-text {
+  opacity: 1 !important;
+}
+
+/* Scroll instruction */
+
+#stories .carousel-hint {
+  position: absolute;
+  bottom: 19vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #800532;
+  white-space: nowrap;
+}
+
+/* Bottom navigation */
+
+#stories .scene-navigation {
+  position: absolute !important;
+  bottom: 11.3vh !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 24px !important;
+  margin: 0 !important;
+  width: max-content !important;
+}
+
+#stories .nav-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  padding: 14px 30px !important;
+  line-height: 1 !important;
+  border-radius: 50px !important;
+}
+/* STORIES — TEXT SIZE */
+
+#stories .stories-heading p {
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+}
+
+#stories .story-card h3 {
+  font-size: 34px !important;
+}
+
+#stories .story-text h4 {
+  font-size: 26px !important;
+}
+
+#stories .story-text p {
+  font-size: 22px !important;
+  line-height: 1.45 !important;
+}
+
+#stories .story-text {
+  max-width: 500px !important;
+}
+
+#stories .carousel-hint {
+  font-size: 16px !important;
+}
+/* INTRO — REMOVE TOP AND BOTTOM STRIPES */
+
+#intro {
+  background: #f1ebdf !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+#intro::before,
+#intro::after {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* STORIES — FIX TEXT OVERLAP */
+
+#stories p {
+  max-width: 520px !important;
+  line-height: 1.4 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#stories article p {
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+#stories article img {
+  max-height: 260px !important;
+  object-fit: contain !important;
+}
+/* STORIES — FINAL CAROUSEL LAYOUT */
+
+#stories .stories-grid {
+  width: 94% !important;
+  height: 55vh !important;
+  margin: 30px auto 0 !important;
+}
+
+#stories .story-card {
+  width: 26% !important;
+}
+
+/* Window images */
+
+#stories .story-card img {
+  display: block !important;
+  width: 100% !important;
+  height: 43vh !important;
+  object-fit: contain !important;
+  margin: 15px auto !important;
+}
+
+/* Central window */
+
+#stories .story-card.story-active img {
+  width: 125% !important;
+  max-width: none !important;
+  height: 48vh !important;
+  transform: translateX(-40%) !important;
+}
+
+#stories .story-card.story-active h3 {
+  transform: translateX(-27.5%) !important;
+  font-size: 34px !important;
+}
+
+/* Description beside the window */
+
+#stories .story-card.story-active .story-text {
+  position: absolute !important;
+  top: 52% !important;
+  left: 90% !important;
+  transform: translateY(-50%) !important;
+
+  width: 85% !important;
+  max-width: 360px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  text-align: left !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#stories .story-text h4 {
+  font-size: 26px !important;
+  line-height: 1.2 !important;
+  margin: 0 0 16px !important;
+}
+
+#stories .story-text p {
+  font-size: 22px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+/* Hide descriptions of side windows */
+
+#stories .story-card:not(.story-active) .story-text {
+  display: none !important;
+}
+
+#stories .story-card:not(.story-active) h3 {
+  font-size: 28px !important;
+}
+
+/* Scroll instruction */
+
+#stories .carousel-hint {
+  bottom: 19vh !important;
+  font-size: 16px !important;
+}
+
+/* Navigation */
+
+#stories .scene-navigation {
+  bottom: 11.3vh !important;
+}
+/* STORIES — LARGER WINDOWS */
+
+#stories .story-card img {
+  width: 125% !important;
+  max-width: none !important;
+  height: 44vh !important;
+  max-height: none !important;
+  transform: translateX(-10%) !important;
+}
+
+/* Central window */
+
+#stories .story-card.story-active img {
+  width: 140% !important;
+  height: 44vh !important;
+  max-height: none !important;
+  transform: translateX(-40%) !important;
+}
+
+#stories .story-card.story-active h3 {
+  transform: translateX(-36%) !important;
+}
+
+/* Description */
+
+#stories .story-card.story-active .story-text {
+  left: 78% !important;
+  top: 50% !important;
+  width: 68% !important;
+  max-width: 300px !important;
+  text-align: left !important;
+}
+
+#stories .story-text h4 {
+  font-size: 25px !important;
+}
+
+#stories .story-text p {
+  font-size: 21px !important;
+  line-height: 1.4 !important;
+}
+
+/* Side windows */
+
+#stories .story-card:not(.story-active) img {
+  height: 39vh !important;
+}
+
+#stories .story-card:not(.story-active) h3 {
+  font-size: 30px !important;
+}
+
+/* Scroll instruction */
+
+#stories .carousel-hint {
+  bottom: 19vh !important;
+}
+/* STORIES — INDIVIDUAL TEXT POSITION */
+
+/* TOMSK */
+#stories .story-card:nth-child(1).story-active .story-text {
+  left: 52% !important;
+  width: 80% !important;
+  max-width: 350px !important;
+}
+
+/* VOLOGDA */
+#stories .story-card:nth-child(2).story-active .story-text {
+  left: 78% !important;
+  width: 68% !important;
+  max-width: 300px !important;
+}
+
+/* NIZHNY NOVGOROD */
+#stories .story-card:nth-child(3).story-active .story-text {
+  left: 60% !important;
+  width: 75% !important;
+  max-width: 330px !important;
+}
+/* STORIES — CAROUSEL ARROWS */
+
+#stories .stories-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 1px solid #800532;
+  border-radius: 50%;
+  background: transparent;
+  color: #800532;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 200;
+  transition: background 0.3s, color 0.3s;
+}
+
+#stories .stories-arrow-left {
+  left: 3%;
+}
+
+#stories .stories-arrow-right {
+  right: 3%;
+}
+
+#stories .stories-arrow:hover {
+  background: #800532;
+  color: #f1ebdf;
+}
+
+/* STORIES — DECORATIVE DIVIDER */
+
+#stories .story-card.story-active .story-text::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 36vh;
+  background: #800532;
+  opacity: 0.65;
+}
+
+#stories .story-card.story-active .story-text::after {
+  content: "✿";
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  color: #800532;
+  background: #f1ebdf;
+  padding: 5px 0;
+  line-height: 1;
+}
+/* STORIES — DIVIDER POSITION */
+
+#stories .story-card.story-active .story-text::before,
+#stories .story-card.story-active .story-text::after {
+  left: -10px !important;
+}
+/* STORIES — CITY TITLE POSITION */
+
+#stories .story-card.story-active h3 {
+  position: relative !important;
+  left: 185px !important;
+  text-align: center !important;
+}
+
+/* Move text and divider to the right */
+
+#stories .story-card.story-active .story-text {
+  translate: 35px 0 !important;
+}
+
+/* Space between divider and text */
+
+#stories .story-card.story-active .story-text::before,
+#stories .story-card.story-active .story-text::after {
+  left: -25px !important;
+}
